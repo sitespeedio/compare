@@ -8,10 +8,9 @@
 	Cross-Origin-Opener-Policy: same-origin
 	Cross-Origin-Resource-Policy: same-origin
 
-# Stable-URL classic scripts (and any other unhashed JS/CSS) — revalidate
-# on every load so a deploy reaches existing visitors immediately instead
-# of waiting on a 30-day browser cache. The cost is one tiny 304 per
-# script per page load.
+# Unhashed JS/CSS — revalidate on every load so a deploy reaches
+# existing visitors immediately instead of waiting on a 30-day browser
+# cache. The cost is one tiny 304 per file per page load.
 /*.js
 	Cache-Control: public, max-age=0, must-revalidate
 /*.css
@@ -24,6 +23,15 @@
 # they win for the assets/ subtree.
 /assets/*
 	Cache-Control: public, max-age=31536000, immutable
+
+# The classic scripts have stable paths, but the build adds ?v=<buildId>
+# to them in index.html, and the id changes on each deploy. Load a script
+# in /js/ only that way, else a visitor keeps an old copy for a year.
+/js/*
+	Cache-Control: public, max-age=31536000, immutable
+
+/manifest.json
+	Cache-Control: public, max-age=86400
 
 # Always fetch the kill-switch SW fresh so existing visitors pick up
 # the unregistration ASAP.
