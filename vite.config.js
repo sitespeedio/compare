@@ -22,6 +22,7 @@ export default defineConfig({
       // they'd sit in browser caches across deploys. This plugin
       // appends ?v=<buildId> to those src URLs at build time so each
       // deploy invalidates the cache for its classic-script set.
+      // public/_headers caches /js/* for a year because of this.
       name: 'version-classic-scripts',
       apply: 'build',
       transformIndexHtml(html) {
